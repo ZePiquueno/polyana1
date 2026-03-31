@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTRUS — Proposta Comercial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0A0A0F;
+  --bg-secondary: #12121A;
+  --accent: #A855F7;
+  --accent2: #E879F9;
+  --accent3: #8B5CF6;
+  --text: #F1F1F6;
+  --text-secondary: #D1D1E0;
+  --success: #34D399;
+  --danger: #F87171;
+  --border: rgba(255,255,255,0.06);
+  --glass-bg: rgba(255,255,255,0.03);
+  --glow: rgba(168,85,247,0.15);
+  --gradient: linear-gradient(135deg, #A855F7, #E879F9, #8B5CF6);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg-primary);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Background dot pattern */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── PRESENTATION CONTAINER ── */
+#presentation {
+  position: relative;
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ── SLIDE BASE ── */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 120px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(18px);
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ── TYPOGRAPHY ── */
+.slide-title {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 32px;
+  color: var(--text);
+}
+.slide-title.gradient {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.slide-subtitle {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 780px;
+}
+.slide-label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+/* ── METRIC NUMBER ── */
+.metric-number {
+  font-family: 'Inter', monospace;
+  font-size: 56px;
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.metric-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── CARDS / GLASS ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  position: relative;
+}
+.glass-card.glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: 0 0 80px var(--glow);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ── GRIDS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+/* ── HIGHLIGHT BAR ── */
+.highlight-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gradient);
+  margin-bottom: 24px;
+  width: 64px;
+}
+
+/* ── FOOTER NOTE ── */
+.slide-footer {
+  position: absolute;
+  bottom: 48px;
+  left: 120px;
+  right: 120px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.slide-footer.center { text-align: center; }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), rgba(168,85,247,0.15), var(--border), transparent);
+  margin: 32px 0;
+}
+
+/* ── TABLE ── */
+.styled-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 16px;
+}
+.styled-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 16px;
+}
+.styled-table td {
+  padding: 14px 16px;
+  background: var(--glass-bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.styled-table td:first-child { border-left: 1px solid var(--border); border-radius: 10px 0 0 10px; }
+.styled-table td:last-child { border-right: 1px solid var(--border); border-radius: 0 10px 10px 0; }
+.styled-table .highlight-row td {
+  background: rgba(168,85,247,0.08);
+  border-color: rgba(168,85,247,0.2);
+}
+
+/* ── SUCCESS / DANGER BADGES ── */
+.badge-success { color: var(--success); font-weight: 700; }
+.badge-danger { color: var(--danger); font-weight: 700; }
+
+/* ── LIST ITEMS ── */
+.check-list { list-style: none; }
+.check-list li {
+  padding: 10px 0;
+  padding-left: 28px;
+  position: relative;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.check-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── STEP CONNECTOR ── */
+.step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: var(--accent);
+  padding: 0 4px;
+  text-shadow: 0 0 20px rgba(168,85,247,0.4);
+}
+
+/* ── LOGO ── */
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--text);
+  text-transform: uppercase;
+  position: absolute;
+  top: 40px;
+  left: 120px;
+}
+
+/* ── NAVIGATION ── */
+.nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 20px;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+  user-select: none;
+}
+.nav-arrow:hover {
+  background: rgba(168,85,247,0.12);
+  border-color: rgba(168,85,247,0.3);
+  color: var(--text);
+}
+#nav-prev { left: 24px; }
+#nav-next { right: 24px; }
+
+/* ── PROGRESS BAR ── */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--gradient);
+  transition: width 0.4s ease;
+  z-index: 100;
+}
+
+/* ── SLIDE COUNTER ── */
+#slide-counter {
+  position: fixed;
+  bottom: 24px;
+  right: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  z-index: 100;
+  letter-spacing: 0.04em;
+}
+#slide-counter span { color: var(--text); font-weight: 700; }
+
+/* ── FULLSCREEN BUTTON ── */
+#btn-fullscreen {
+  position: fixed;
+  bottom: 24px;
+  left: 40px;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  z-index: 100;
+  transition: all 0.2s;
+}
+#btn-fullscreen:hover {
+  background: rgba(168,85,247,0.12);
+  border-color: rgba(168,85,247,0.3);
+  color: var(--text);
+}
+
+/* ── SLIDE-SPECIFIC: COVER ── */
+.cover-slide {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.cover-slide .slide-title { font-size: 64px; max-width: 900px; }
+.cover-slide .slide-subtitle { margin: 0 auto; }
+
+/* ── SLIDE-SPECIFIC: DRAMATIC ── */
+.dramatic-slide {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.dramatic-slide .slide-title { font-size: 56px; margin-bottom: 48px; }
+.dramatic-phrase {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 2.2;
+  max-width: 700px;
+}
+.dramatic-phrase em {
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── VS COMPARISON ── */
+.vs-container { display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: stretch; }
+.vs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+}
+.vs-card-old { border-color: rgba(255,255,255,0.04); opacity: 0.7; }
+.vs-card-new { border-color: rgba(168,85,247,0.25); box-shadow: 0 0 60px var(--glow); }
+
+/* ── CTA / CLOSING ── */
+.cta-text {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 24px;
+}
+
+/* ── STAIR VISUAL ── */
+.stair-container {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr 64px 1fr;
+  align-items: end;
+  gap: 0;
+}
+.stair-block { display: flex; flex-direction: column; justify-content: flex-end; }
+.stair-block:nth-child(1) .glass-card { height: 220px; display:flex; flex-direction:column; justify-content:center; }
+.stair-block:nth-child(3) .glass-card { height: 300px; display:flex; flex-direction:column; justify-content:center; }
+.stair-block:nth-child(5) .glass-card { height: 390px; display:flex; flex-direction:column; justify-content:center; }
+.step-arrow { align-self: center; }
+
+/* ── ANIMATE IN CHILDREN ── */
+.slide.active .anim {
+  animation: fadeInUp 0.45s ease-out both;
+}
+.slide.active .anim:nth-child(1) { animation-delay: 0.05s; }
+.slide.active .anim:nth-child(2) { animation-delay: 0.12s; }
+.slide.active .anim:nth-child(3) { animation-delay: 0.19s; }
+.slide.active .anim:nth-child(4) { animation-delay: 0.26s; }
+.slide.active .anim:nth-child(5) { animation-delay: 0.33s; }
+.slide.active .anim:nth-child(6) { animation-delay: 0.40s; }
+.slide.active .anim:nth-child(7) { animation-delay: 0.47s; }
+.slide.active .anim:nth-child(8) { animation-delay: 0.54s; }
+.slide.active .anim:nth-child(9) { animation-delay: 0.61s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── PROJECTION TOTAL ── */
+.total-number {
+  font-family: 'Inter', monospace;
+  font-size: 72px;
+  font-weight: 900;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  display: inline-block;
+}
+.total-number::after {
+  content: '';
+  position: absolute;
+  inset: -20px -40px;
+  border-radius: 24px;
+  box-shadow: 0 0 100px rgba(168,85,247,0.25);
+  z-index: -1;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar" style="width:8.33%"></div>
+<div id="slide-counter"><span>1</span> / 12</div>
+<div id="nav-prev" class="nav-arrow" onclick="changeSlide(-1)">&#8592;</div>
+<div id="nav-next" class="nav-arrow" onclick="changeSlide(1)">&#8594;</div>
+<button id="btn-fullscreen" onclick="toggleFS()" title="Tela cheia (F)">⛶</button>
+
+<div id="presentation">
+
+<!-- ════════════ SLIDE 1 — CAPA ════════════ -->
+<div class="slide cover-slide active" data-slide="1" id="slide-capa">
+  <div class="logo" style="position:relative; top:auto; left:auto; margin-bottom:48px;">ASTRUS</div>
+  <h1 class="slide-title gradient anim">Relatório de Resultados & Proposta de Continuidade</h1>
+  <p class="slide-subtitle anim">Projeto Dra. Polyana Felinos | Close Friends, Imersões & Ecossistema Digital</p>
+  <div class="slide-footer center">Astrus Marketing · Abril/2026</div>
+</div>
+
+<!-- ════════════ SLIDE 2 — ABERTURA ════════════ -->
+<div class="slide" data-slide="2" id="slide-abertura">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Contexto</p>
+  <h2 class="slide-title anim">O que construímos nos últimos 2 meses</h2>
+  <div class="divider anim"></div>
+  <p class="slide-subtitle anim" style="margin-bottom:24px;">
+    Há 2 meses, o perpétuo da Dra. Polyana não existia. Não tinha funil, não tinha tráfego, era feito alguns lançamentos no ano.
+  </p>
+  <p class="slide-subtitle anim">
+    Hoje, o Close Friends tem mais de <span style="color:var(--accent);font-weight:700;">200 assinantes ativas</span>, a Imersão 1 vendeu <span style="color:var(--accent);font-weight:700;">67 ingressos</span> e o projeto no total já faturou mais de <span style="color:var(--accent);font-weight:700;">R$ 62 mil</span> com um investimento em tráfego de <span style="color:var(--accent);font-weight:700;">R$ 5.188</span>.
+  </p>
+</div>
+
+<!-- ════════════ SLIDE 3 — NÚMEROS CONSOLIDADOS ════════════ -->
+<div class="slide" data-slide="3" id="slide-numeros">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Resultados Consolidados</p>
+  <h2 class="slide-title anim">Visão geral do projeto</h2>
+  <div class="grid-6 anim" style="margin-top:16px;">
+    <div class="glass-card glow" style="text-align:center;">
+      <div class="metric-number">R$ 62.499</div>
+      <div class="metric-label">Faturamento Total</div>
+    </div>
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-number">R$ 5.188</div>
+      <div class="metric-label">Investimento em Tráfego</div>
+    </div>
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-number" style="color:var(--success);-webkit-text-fill-color:unset;">5,53x</div>
+      <div class="metric-label">ROAS Geral</div>
+    </div>
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-number">2</div>
+      <div class="metric-label">Produtos Ativos</div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Close Friends + Imersão 1</div>
+    </div>
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-number">~212</div>
+      <div class="metric-label">Assinantes Ativas (Close)</div>
+    </div>
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-number">~R$ 8K</div>
+      <div class="metric-label">MRR Atual</div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Receita mensal recorrente</div>
+    </div>
+  </div>
+  <div class="anim" style="margin-top:24px;">
+    <div class="glass-card" style="text-align:center;padding:20px 32px;background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.2);">
+      <span style="color:var(--accent);font-size:18px;font-weight:700;">✦ Cada R$ 1 investido em anúncio retornou R$ 5,53 em faturamento.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 4 — CLOSE FRIENDS ════════════ -->
+<div class="slide" data-slide="4" id="slide-close">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Close Friends</p>
+  <h2 class="slide-title anim">Close Friends — O motor recorrente</h2>
+  <div class="grid-2 anim" style="align-items:start;">
+    <div>
+      <table class="styled-table">
+        <thead><tr><th>Indicador</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>Vendas aprovadas</td><td class="badge-success">452</td></tr>
+          <tr><td>Novas assinantes</td><td>349</td></tr>
+          <tr><td>Renovações</td><td>103</td></tr>
+          <tr><td>Faturamento</td><td class="badge-success">R$ 39.357</td></tr>
+          <tr><td>Investimento em tráfego</td><td>R$ 3.185</td></tr>
+          <tr><td>CPA médio</td><td>R$ 13,85</td></tr>
+          <tr class="highlight-row"><td>ROAS</td><td class="badge-success">6,21x</td></tr>
+          <tr><td>Assinantes ativas hoje</td><td class="badge-success">~212</td></tr>
+          <tr><td>MRR</td><td class="badge-success">~R$ 8.000/mês</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="glass-card glow" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+      <div class="metric-label">Melhor Criativo — AD 3</div>
+      <div class="metric-number" style="font-size:44px;margin:16px 0;">CPA R$ 7,35</div>
+      <div style="font-size:18px;font-weight:700;color:var(--success);margin-bottom:12px;">ROAS 14x</div>
+      <p style="color:var(--text-secondary);font-size:13px;line-height:1.6;">5 criativos testados e otimizados por performance. Vencedores escalados.</p>
+    </div>
+  </div>
+  <div class="anim" style="margin-top:24px;">
+    <div class="glass-card" style="text-align:center;padding:20px 32px;background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.2);">
+      <span style="color:var(--text);font-size:16px;font-weight:500;">A base está crescendo mês a mês e a transição do checkout para cartão de crédito já está reduzindo o churn das assinantes que pagavam via PIX.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 5 — IMERSÃO ════════════ -->
+<div class="slide" data-slide="5" id="slide-imersao">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Imersão 1</p>
+  <h2 class="slide-title anim">Imersão em Clínica de Felinos | Lançamento validado</h2>
+  <div class="grid-2 anim" style="align-items:start;">
+    <div>
+      <table class="styled-table">
+        <thead><tr><th>Indicador</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>Vendas aprovadas</td><td class="badge-success">67</td></tr>
+          <tr><td>Faturamento</td><td class="badge-success">R$ 23.142</td></tr>
+          <tr><td>Investimento em tráfego</td><td>R$ 803</td></tr>
+          <tr><td>CPA</td><td>R$ 32,12</td></tr>
+          <tr class="highlight-row"><td>ROAS</td><td class="badge-success">11,08x</td></tr>
+          <tr><td>Ticket cheio (R$ 399)</td><td>37 vendas</td></tr>
+          <tr><td>Ticket com cupom alunas (R$ 279)</td><td>30 vendas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="glass-card glow" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+      <div class="metric-label">Maior retorno do projeto</div>
+      <div class="metric-number" style="font-size:64px;margin:16px 0;">11,08x</div>
+      <div style="font-size:16px;font-weight:600;color:var(--success);margin-bottom:12px;">ROAS</div>
+      <p style="color:var(--text-secondary);font-size:13px;line-height:1.6;">R$ 803 investidos → R$ 23.142 faturados</p>
+    </div>
+  </div>
+  <div class="anim" style="margin-top:24px;">
+    <div class="glass-card" style="text-align:center;padding:20px 32px;background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.2);">
+      <span style="color:var(--text);font-size:16px;font-weight:500;">A oferta de desconto exclusiva para alunas do Close Friends funcionou como upgrade natural e reforçou a lógica de escada de valor.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 6 — O QUE FOI ENTREGUE ════════════ -->
+<div class="slide" data-slide="6" id="slide-entregue">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Escopo Realizado</p>
+  <h2 class="slide-title anim">Tudo que foi implementado nesses 2 meses</h2>
+  <div class="grid-3 anim" style="gap:24px;align-items:start;">
+    <div class="glass-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <span style="font-size:22px;">⚡</span>
+        <span style="font-weight:700;font-size:17px;">Estratégia & Pesquisa</span>
+      </div>
+      <ul class="check-list">
+        <li>Briefing completo de público, posicionamento e concorrência</li>
+        <li>Pesquisa de mercado e definição de oferta</li>
+        <li>Definição dos ângulos de comunicação (9 abordagens diferentes)</li>
+      </ul>
+    </div>
+    <div class="glass-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <span style="font-size:22px;">🔗</span>
+        <span style="font-weight:700;font-size:17px;">Funil & Copy</span>
+      </div>
+      <ul class="check-list">
+        <li>Copy completa da landing page (em primeira pessoa)</li>
+        <li>9 roteiros de anúncio (Fase 1 + Fase 2) com testes A/B</li>
+      </ul>
+    </div>
+    <div class="glass-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <span style="font-size:22px;">📡</span>
+        <span style="font-weight:700;font-size:17px;">Tráfego & Performance</span>
+      </div>
+      <ul class="check-list">
+        <li>Estrutura completa de campanhas no Meta Ads</li>
+        <li>Testes de criativo com otimização contínua</li>
+        <li>Campanha de crescimento de base (seguidores)</li>
+        <li>Gerenciamento diário de tráfego pago</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 7 — TRANSIÇÃO ════════════ -->
+<div class="slide dramatic-slide" data-slide="7" id="slide-transicao">
+  <div class="logo">ASTRUS</div>
+  <h2 class="slide-title gradient anim">O que foi feito até agora é só a fundação</h2>
+  <div class="divider anim" style="width:120px;margin:0 auto 48px;"></div>
+  <div class="dramatic-phrase anim">
+    O Close Friends está rodando. A Imersão 1 validou. Mas o ecossistema digital da Dra. Polyana ainda está operando com <em>uma fração do seu potencial.</em><br><br>
+    Hoje, cada assinante entra, paga R$ 37,90 e acabou. <em>Não tem order bump. Não tem upsell. Não tem segundo produto. Não tem esteira.</em> O funil termina na primeira venda.<br><br>
+    Isso significa que estamos <em>deixando dinheiro na mesa</em> — em cada venda, todos os meses.<br><br>
+    O próximo passo é <em>ativar a estrutura completa.</em>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 8 — ECOSSISTEMA ════════════ -->
+<div class="slide" data-slide="8" id="slide-ecossistema">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Ecossistema</p>
+  <h2 class="slide-title anim">A escada de valor que vamos construir</h2>
+  <div class="stair-container anim">
+    <div class="stair-block">
+      <div class="glass-card" style="text-align:center;">
+        <div class="slide-label" style="margin-bottom:8px;">Nível 1</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:8px;">Close Friends</div>
+        <div class="metric-number" style="font-size:28px;">R$ 37,90/mês</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">ou R$ 397/ano</div>
+        <p style="color:var(--text-secondary);font-size:13px;margin-top:12px;">Porta de entrada. Assinatura recorrente. Motor de receita previsível.</p>
+        <div class="divider"></div>
+        <p style="font-size:13px;color:var(--accent);">+ Order bump + upsell (Imersão 1 gravada por R$ 299)</p>
+      </div>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="stair-block">
+      <div class="glass-card" style="text-align:center;">
+        <div class="slide-label" style="margin-bottom:8px;">Nível 2</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:8px;">Imersões ao Vivo</div>
+        <div class="metric-number" style="font-size:28px;">R$ 399 cada</div>
+        <p style="color:var(--text-secondary);font-size:13px;margin-top:12px;">Evento trimestral. Conteúdo clínico aprofundado. 4 edições por ano.</p>
+        <div class="divider"></div>
+        <p style="font-size:13px;color:var(--accent);">+ Cada imersão gera produto perpétuo (R$ 299 gravada)</p>
+      </div>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="stair-block">
+      <div class="glass-card glow" style="text-align:center;">
+        <div class="slide-label" style="margin-bottom:8px;">Nível 3</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:8px;">Mentoria High Ticket</div>
+        <div class="metric-number" style="font-size:28px;">R$ 2.500</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">10 vagas por lote</div>
+        <p style="color:var(--text-secondary);font-size:13px;margin-top:12px;">Acompanhamento clínico com a Dra. Polyana. Vendida para a base existente.</p>
+        <div class="divider"></div>
+        <p style="font-size:13px;color:var(--accent);">10 vagas = R$ 25.000 por lote</p>
+      </div>
+    </div>
+  </div>
+  <div class="anim" style="margin-top:24px;">
+    <div class="glass-card" style="text-align:center;padding:20px 32px;background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.2);">
+      <span style="color:var(--text);font-size:16px;font-weight:500;">Cada produto alimenta o próximo. Quem entra pelo Close Friends conhece a Imersão. Quem faz a Imersão é apresentada à Mentoria.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 9 — PROJEÇÃO ════════════ -->
+<div class="slide" data-slide="9" id="slide-projecao">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Projeção</p>
+  <h2 class="slide-title anim" style="font-size:36px;">Projeção conservadora — Abril a Dezembro 2026</h2>
+  <div class="grid-3 anim" style="margin-bottom:8px;align-items:start;">
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-label">Close Friends (recorrente)</div>
+      <div class="metric-number" style="font-size:32px;margin-top:8px;">R$ 80–100K</div>
+      <div style="color:var(--text-secondary);font-size:14px;margin-top:8px;line-height:1.5;">~212 ativas → +40–60 novas/mês<br>MRR até dez: R$ 12–15K/mês</div>
+    </div>
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-label">Imersões ao Vivo (3 edições)</div>
+      <div class="metric-number" style="font-size:32px;margin-top:8px;">~R$ 72K</div>
+      <div style="color:var(--text-secondary);font-size:14px;margin-top:8px;line-height:1.5;">R$ 399 × 60 vendas/edição<br>~R$ 24K por edição</div>
+    </div>
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-label">Imersões Gravadas (perpétuo)</div>
+      <div class="metric-number" style="font-size:32px;margin-top:8px;">R$ 20–30K</div>
+      <div style="color:var(--text-secondary);font-size:14px;margin-top:8px;line-height:1.5;">R$ 299 — 4 produtos<br>Upsell do Close + tráfego direto</div>
+    </div>
+  </div>
+  <div class="grid-2 anim" style="max-width:66%;margin:0 auto 24px;">
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-label">Mentoria High Ticket (2 lotes)</div>
+      <div class="metric-number" style="font-size:32px;margin-top:8px;">R$ 50K</div>
+      <div style="color:var(--text-secondary);font-size:14px;margin-top:8px;line-height:1.5;">10 vagas × R$ 2.500 = R$ 25K/lote</div>
+    </div>
+    <div class="glass-card" style="text-align:center;">
+      <div class="metric-label">Order Bumps & Upsells</div>
+      <div class="metric-number" style="font-size:32px;margin-top:8px;">R$ 15–20K</div>
+      <div style="color:var(--text-secondary);font-size:14px;margin-top:8px;line-height:1.5;">Estimativa conservadora<br>no checkout</div>
+    </div>
+  </div>
+  <div style="text-align:center;" class="anim">
+    <div class="divider" style="max-width:400px;margin:16px auto;"></div>
+    <div class="metric-label" style="margin-bottom:8px;">Projeção Total (Abr–Dez 2026)</div>
+    <div class="total-number" style="font-size:56px;">R$ 237–272K</div>
+    <p style="color:var(--text-secondary);font-size:14px;margin-top:12px;">Somando os R$ 62.499 já faturados, o projeto pode <span style="color:var(--accent);font-weight:700;">ultrapassar R$ 300.000 no primeiro ano.</span></p>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 10 — ESCOPO ════════════ -->
+<div class="slide" data-slide="10" id="slide-escopo">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Novo Escopo</p>
+  <h2 class="slide-title anim">Escopo completo do trabalho daqui pra frente</h2>
+  <div class="grid-3 anim" style="align-items:start;">
+    <div class="glass-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span style="font-size:20px;">📊</span>
+        <span style="font-weight:700;">Tráfego & Performance</span>
+      </div>
+      <ul class="check-list">
+        <li>Gerenciamento diário do tráfego pago (Close + lançamentos)</li>
+        <li>Testes de criativo contínuos</li>
+        <li>Otimização de campanhas e escalada</li>
+        <li>Campanha de crescimento de base</li>
+      </ul>
+    </div>
+    <div class="glass-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span style="font-size:20px;">🎯</span>
+        <span style="font-weight:700;">Funil & Conversão</span>
+      </div>
+      <ul class="check-list">
+        <li>Implementação de order bump no checkout</li>
+        <li>Upsell: Imersão 1 gravada (R$ 299)</li>
+        <li>Funis para cada nova imersão</li>
+        <li>Copy de landing pages para todos os novos produtos</li>
+      </ul>
+    </div>
+    <div class="glass-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span style="font-size:20px;">🚀</span>
+        <span style="font-weight:700;">Lançamentos</span>
+      </div>
+      <ul class="check-list">
+        <li>Planejamento e execução das Imersões 2, 3 e 4</li>
+        <li>Captação (WhatsApp + call de valor)</li>
+        <li>Copys de anúncio e sequências de stories</li>
+        <li>Perpetuação como produto gravado</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid-2 anim" style="max-width:66%;margin:24px auto 0;">
+    <div class="glass-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span style="font-size:20px;">🔧</span>
+        <span style="font-weight:700;">Mentoria High Ticket</span>
+      </div>
+      <ul class="check-list">
+        <li>Processo de vendas para a base de alunos</li>
+        <li>Copy, sequência de stories e estrutura de oferta</li>
+      </ul>
+    </div>
+    <div class="glass-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span style="font-size:20px;">📈</span>
+        <span style="font-weight:700;">Estratégia</span>
+      </div>
+      <ul class="check-list">
+        <li>Análise de métricas e relatórios mensais</li>
+        <li>Planejamento estratégico de novos produtos e ofertas</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 11 — A PROPOSTA ════════════ -->
+<div class="slide" data-slide="11" id="slide-proposta">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Proposta</p>
+  <h2 class="slide-title anim">Proposta de continuidade</h2>
+  <div class="vs-container anim">
+    <div class="glass-card vs-card-old">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div class="metric-label">Modelo Atual</div>
+        <div class="metric-number" style="font-size:40px;margin-top:12px;opacity:0.6;">R$ 1.500</div>
+        <p style="font-size:13px;color:var(--text-secondary);margin-top:8px;">/mês fixo</p>
+      </div>
+      <ul class="check-list">
+        <li>Sem participação nos resultados</li>
+      </ul>
+    </div>
+    <div class="vs-divider">VS</div>
+    <div class="glass-card vs-card-new">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div class="metric-label">Novo Modelo</div>
+        <div class="metric-number" style="font-size:36px;margin-top:12px;">R$ 2.500 + 10%</div>
+        <p style="font-size:13px;color:var(--accent);margin-top:8px;">/mês fixo + faturamento bruto</p>
+      </div>
+      <ul class="check-list">
+        <li>O fixo de R$ 2.500 cobre a operação contínua — tráfego, otimização, gestão, relatórios</li>
+        <li>Os 10% alinham os incentivos — foco 100% em gerar resultado</li>
+      </ul>
+    </div>
+  </div>
+  <div class="anim" style="margin-top:24px;">
+    <div class="glass-card" style="text-align:center;padding:20px 32px;background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.2);max-width:900px;margin:0 auto;">
+      <span style="color:var(--text);font-size:16px;font-weight:500;">O mercado cobra entre R$ 2.000 e R$ 3.000 <strong style="color:var(--accent);">só por gestão de tráfego</strong>. Um coprodutor cobra entre 30% e 50% do faturamento. Esta proposta está significativamente <strong style="color:var(--accent);">abaixo dos dois.</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 12 — SIMULAÇÃO ════════════ -->
+<div class="slide" data-slide="12" id="slide-simulacao">
+  <div class="logo">ASTRUS</div>
+  <p class="slide-label anim">Simulação</p>
+  <h2 class="slide-title anim">Quanto custa vs. quanto retorna</h2>
+  <p class="slide-subtitle anim" style="font-size:16px;margin-bottom:24px;margin-top:-16px;">Cenário: faturamento de R$ 25.000/mês (meta conservadora até o fim do ano)</p>
+  <div class="anim">
+    <table class="styled-table">
+      <thead><tr><th>Item</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Fee fixo</td><td>R$ 2.500</td></tr>
+        <tr><td>10% sobre R$ 25.000</td><td>R$ 2.500</td></tr>
+        <tr><td>Custo total</td><td style="font-weight:700;">R$ 5.000/mês</td></tr>
+        <tr class="highlight-row"><td>Faturamento gerado</td><td class="badge-success">R$ 25.000/mês</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="text-align:center;margin-top:32px;" class="anim">
+    <div class="metric-label">Retorno sobre investimento no estrategista</div>
+    <div class="total-number" style="font-size:80px;">5x</div>
+    <p style="color:var(--text-secondary);font-size:14px;margin-top:16px;max-width:750px;margin-left:auto;margin-right:auto;">Para cada R$ 1 investido no meu trabalho, o projeto retorna R$ 5. E isso <span style="color:var(--accent);font-weight:600;">sem contar os lançamentos de imersão e mentoria</span>, que adicionam faturamento pontual de R$ 24–25K por evento.</p>
+  </div>
+</div>
+
+</div><!-- /presentation -->
+
+<script>
+let current = 1;
+const total = 12;
+
+function showSlide(n) {
+  if (n < 1 || n > total) return;
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector(`[data-slide="${n}"]`);
+  if (target) {
+    target.classList.add('active');
+    // re-trigger animations
+    target.querySelectorAll('.anim').forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight; // reflow
+      el.style.animation = '';
+    });
+  }
+  current = n;
+  document.getElementById('progress-bar').style.width = ((n / total) * 100) + '%';
+  document.getElementById('slide-counter').innerHTML = `<span>${n}</span> / ${total}`;
+}
+
+function changeSlide(dir) { showSlide(current + dir); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  else if (e.key === 'f' || e.key === 'F') toggleFS();
+});
+
+function toggleFS() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+}
+</script>
+</body>
+</html>
